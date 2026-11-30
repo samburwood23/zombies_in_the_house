@@ -1,0 +1,20 @@
+{
+  "name": "zombies-in-the-house",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A first-person zombie survival game set in my own house",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:single": "node scripts/build-single.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "vite": "^8.4.0"
+  }
+}
