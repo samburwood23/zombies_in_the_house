@@ -193,7 +193,7 @@ export function buildFurniture(s, base) {
       });
       break;
     }
-    case 'fridge': B(g, W, 1.85, D, '#f2f2ef', W / 2, 0.925, D / 2, { roughness: 0.3 }); B(g, 0.02, 0.4, 0.03, '#c8ccd0', 0.06, 1.2, -0.01); break;
+    case 'fridge': B(g, W, 1.85, D, '#f2f2ef', W / 2, 0.925, D / 2, { roughness: 0.25 }); B(g, W - 0.02, 0.01, 0.01, '#c8ccd0', W / 2, 0.62, -0.005); ['#e8792b', '#4fb3c9', '#e0306a', '#f2c14e', '#2a4aa0'].forEach((c, i) => B(g, 0.07, 0.09, 0.01, c, 0.1 + (i % 3) * 0.13, 1.25 + Math.floor(i / 3) * 0.14, -0.006)); break;
     case 'bins': Cy(g, 0.12, 0.58, '#ece8de', 0.12, 0.29, 0.13, { roughness: 0.4 }); B(g, 0.24, 0.7, 0.3, '#9aa0a6', 0.27, 0.35, 0.17, { metalness: 0.7, roughness: 0.35 }); break;
     case 'counterE': {
       B(g, W, 0.86, D, '#f0f0f0', W / 2, 0.43, D / 2, { roughness: 0.25 });
@@ -210,13 +210,13 @@ export function buildFurniture(s, base) {
     case 'counterS': {
       B(g, W, 0.86, D, '#f0f0f0', W / 2, 0.43, D / 2, { roughness: 0.25 });
       B(g, W, 0.04, D + 0.03, '#1d1d21', W / 2, 0.88, D / 2 - 0.015, { roughness: 0.3 });
-      for (let i = 0; i < 4; i++) Cy(g, 0.07, 0.015, '#333', 1.35 + (i % 2) * 0.26, 0.905, 0.12 + (i >> 1) * 0.2);
-      Cy(g, 0.14, 0.05, '#111', 1.95, 0.93, 0.22); B(g, 0.3, 0.02, 0.03, '#111', 2.15, 0.94, 0.22);
-      B(g, 0.6, 0.6, 0.01, '#111', 1.48, 0.42, -0.006, { roughness: 0.1 });
-      B(g, 0.3, 0.25, 0.25, '#e9e4da', 0.35, 1.03, 0.2);
+      for (let i = 0; i < 4; i++) Cy(g, 0.07, 0.015, '#333', 0.85 + (i % 2) * 0.26, 0.905, 0.12 + (i >> 1) * 0.2);
+      Cy(g, 0.14, 0.05, '#111', 1.4, 0.93, 0.22); B(g, 0.3, 0.02, 0.03, '#111', 1.6, 0.94, 0.22);
+      B(g, 0.6, 0.6, 0.01, '#111', 0.98, 0.42, -0.006, { roughness: 0.1 });
+      B(g, 0.3, 0.25, 0.25, '#e9e4da', 0.25, 1.03, 0.2);
       B(g, W, 0.7, 0.35, '#f4f4f2', W / 2, 1.85, D - 0.175, { roughness: 0.2 });
       { const t = photo('tiles-kitchen').clone(); t.wrapS = THREE.RepeatWrapping; t.repeat.set(5, 1); t.needsUpdate = true; Pl(g, W, 0.6, new THREE.MeshStandardMaterial({ map: t, roughness: 0.3 }), W / 2, 1.2, D + 0.035, Math.PI); }
-      B(g, 0.6, 0.12, 0.4, '#d8dadc', 1.48, 1.45, D - 0.2, { metalness: 0.5 });
+      B(g, 0.6, 0.12, 0.4, '#d8dadc', 0.98, 1.45, D - 0.2, { metalness: 0.5 });
       break;
     }
     case 'bath': {

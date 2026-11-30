@@ -122,7 +122,7 @@ FL.forEach((fl, f) => {
     const r = roomAt(fl, d.x + d.w / 2 + (vert ? -15 : 0), d.y + d.h / 2 + (vert ? 0 : -15)) || fl.rooms[0];
     B(lv, d.w * S, WALL_H - top, d.h * S, wallMat(r.wall), cx, base + (WALL_H + top) / 2, cz);
     if (wide) return;
-    const t = 0.24; // trim across the wall thickness
+    const t = (vert ? d.w : d.h) * S + 0.04; // trim across the wall thickness
     [-1, 1].forEach((sgn) => {
       if (vert) B(lv, t, top, 0.06, skirtMat, cx, base + top / 2, cz + sgn * (len / 2 + 0.03));
       else B(lv, 0.06, top, t, skirtMat, cx + sgn * (len / 2 + 0.03), base + top / 2, cz);
