@@ -3,96 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Zombies in the House</title>
+<title>Home Walkthrough</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a late-night game, spooky but playful
-   IDEA walking through your own terraced house at 3am in first person, lit by a flashlight, the tree lights and the fire
-   PICTURE the whole screen is the 3D house; a minimap of the real floor plan in the corner
-   COLOUR night ink #07080d, the house's own cream and blue walls, zombie green #9be15d, blood red #e9483b
-   TYPE Creepster for titles + Rubik for HUD
-   LAYOUT full-screen canvas, slim HUD across the top, minimap top right, overlays centred; phone uses a move stick, drag to look and a fire button */
+/* VOICE everyday: a calm evening at home
+   IDEA a first-person walk round the real house, lights on, built from photos of each room
+   PICTURE the whole screen is the 3D house; a floor-plan minimap in the corner
+   COLOUR warm lamp-lit interior; UI in soft charcoal glass with cream text, one sage accent #9fc4a3
+   TYPE Fraunces for the title + Rubik for the interface
+   LAYOUT full-screen canvas, room name top left, map bottom right, welcome card centred; phone uses a move stick and drag to look */
 html,body{height:100%;margin:0}
 [hidden]{display:none!important}
-body{background:#07080d;color:#f3ead8;font:16px/1.45 Rubik,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+body{background:#0b0d14;color:#f6f0e4;font:16px/1.45 Rubik,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #cv,#ov{position:fixed;inset:0;width:100%;height:100%;display:block}
 #ov{pointer-events:none}
-#hud{position:fixed;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));pointer-events:none;font-weight:600;font-size:15px}
-.chip{background:rgba(7,8,13,.78);border:1px solid rgba(255,255,255,.12);padding:5px 11px;border-radius:9px;white-space:nowrap}
-.hp{display:flex;align-items:center;gap:8px}
-.bar{width:110px;height:10px;background:#3a1d1d;border-radius:5px;overflow:hidden}
-.bar i{display:block;height:100%;width:100%;background:#e9483b;transition:width .15s}
-#map{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(240px,40vw);aspect-ratio:1200/460;border:1px solid rgba(255,255,255,.18);border-radius:8px;background:#0c0d10;pointer-events:none}
-#cross{position:fixed;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;pointer-events:none}
-#cross::before,#cross::after{content:"";position:absolute;background:rgba(255,255,255,.75)}
-#cross::before{left:8px;top:0;width:2px;height:18px}
-#cross::after{top:8px;left:0;height:2px;width:18px}
-#msg{position:fixed;left:16px;right:16px;top:22%;text-align:center;font-family:Creepster,Impact,sans-serif;font-size:clamp(36px,7vw,64px);line-height:1.05;color:#9be15d;text-shadow:0 3px 0 #000;pointer-events:none;opacity:0;transition:opacity .4s}
-#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}
-#hurt{position:fixed;inset:0;background:rgba(200,0,0,.35);opacity:0;transition:opacity .15s;pointer-events:none}
-#lowhp{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(160,0,0,0) 45%,rgba(160,0,0,.6) 100%)}
-#fire{position:fixed;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(110px + env(safe-area-inset-bottom,0px));width:86px;height:86px;border-radius:50%;padding:0;font:800 16px Rubik,system-ui,sans-serif;background:rgba(233,72,59,.75);color:#fff;border:2px solid rgba(255,255,255,.4);touch-action:none}
-.ov{position:fixed;inset:0;display:grid;place-items:center;background:rgba(5,6,10,.5);padding:16px;overflow:auto}
-.card{max-width:450px;width:100%;background:rgba(10,11,18,.92);border:1px solid rgba(155,225,93,.35);border-radius:18px;padding:24px 22px;text-align:center}
-h1{font-family:Creepster,Impact,sans-serif;font-weight:400;font-size:clamp(44px,10vw,66px);line-height:1;margin:0 0 10px;color:#9be15d;letter-spacing:.01em}
-p{margin:0 0 14px;color:#d8d0c0}
-.keys{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;text-align:left;margin:0 auto 18px;max-width:340px;font-size:15px}
-.keys b{color:#9be15d;font-weight:600;white-space:nowrap}
-.stats{display:flex;justify-content:center;gap:22px;margin:4px 0 18px}
-.stats div{font-size:13px;color:#a9a294}
-.stats strong{display:block;font-size:32px;color:#f3ead8;line-height:1.1}
-button{font:800 18px Rubik,system-ui,sans-serif;background:#9be15d;color:#132408;border:0;border-radius:12px;padding:14px 34px;min-height:48px;cursor:pointer}
-button:hover{background:#b3f078}
-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.hint{font-size:13px;color:#8d877b;margin:14px 0 0}
+#hud{position:fixed;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));pointer-events:none}
+.place{background:rgba(20,20,24,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:12px;padding:8px 14px;line-height:1.15}
+#room{font:600 20px Fraunces,Georgia,serif;display:block}
+#fl{font-size:13px;color:#cfc6b6}
+.hbtn{pointer-events:auto;font:500 14px Rubik,system-ui,sans-serif;color:#f6f0e4;background:rgba(20,20,24,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:0 14px;min-height:40px;cursor:pointer}
+.hbtn:hover{background:rgba(40,40,46,.75)}
+#map{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(260px,44vw);aspect-ratio:1200/460;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#0c0d10;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+#dot{position:fixed;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:rgba(255,255,255,.7);pointer-events:none}
+#msg{position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom,0px));text-align:center;font:500 16px Rubik,system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .4s}
+#msg::before{content:"";display:none}
+.ov{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(10,10,14,.05),rgba(10,10,14,.55));padding:16px;overflow:auto}
+.card{max-width:430px;width:100%;background:rgba(24,22,22,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px 24px;text-align:left;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+h1{font:600 clamp(36px,8vw,48px)/1.05 Fraunces,Georgia,serif;margin:0 0 10px;letter-spacing:-.01em}
+p{margin:0 0 16px;color:#ddd4c4}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 20px;font-size:15px}
+.keys b{color:#9fc4a3;font-weight:500;white-space:nowrap}
+button.go{font:600 17px Rubik,system-ui,sans-serif;background:#f6f0e4;color:#1a1816;border:0;border-radius:12px;padding:0 30px;min-height:48px;cursor:pointer}
+button.go:hover{background:#fff}
+button:focus-visible{outline:3px solid #9fc4a3;outline-offset:3px}
+.note{font-size:13px;color:#a69d8e;margin:14px 0 0}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 <canvas id="ov"></canvas>
-<div id="lowhp"></div>
-<div id="hurt"></div>
-<div id="cross" hidden></div>
+<div id="dot"></div>
 <div id="hud" hidden>
-  <div class="chip hp"><span>HP</span><div class="bar"><i id="hpb"></i></div></div>
-  <div class="chip" id="wv">Wave 1</div>
-  <div class="chip" id="kl">Kills 0</div>
-  <div class="chip" id="wp">Pistol</div>
-  <div class="chip" id="fc">Downstairs</div>
-  <canvas id="map" width="480" height="184"></canvas>
+  <div class="place"><span id="room">Living room</span><span id="fl">Downstairs</span></div>
+  <button class="hbtn" id="lightbtn">Light (E)</button>
+  <button class="hbtn" id="mapbtn">Map (M)</button>
 </div>
+<canvas id="map" width="520" height="200" hidden></canvas>
 <div id="msg"></div>
-<div id="fade"></div>
-<button id="fire" hidden>FIRE</button>
 <div class="ov" id="start">
   <div class="card">
-    <h1>Zombies in the House</h1>
-    <p>It's 3am, the tree lights are still on, and something is trying the front door. Hold out downstairs, or retreat up to the bathroom.</p>
+    <h1>Welcome home</h1>
+    <p>Walk round the house, built from your photos: the tree by the front window, the green velvet sofa, the bikes in the dining room, and your paintings up in the studio.</p>
     <div class="keys">
-      <b>WASD</b><span>Move (Shift to run)</span>
-      <b>Mouse</b><span>Look and aim the flashlight</span>
-      <b>Click / Space</b><span>Shoot</span>
-      <b>Arrow keys</b><span>Turn and walk without a mouse</span>
-      <b>Stairs</b><span>Walk onto them to change floor</span>
-      <b>Phone</b><span>Left thumb moves, right thumb looks, red button fires</span>
+      <b>WASD</b><span>Walk (hold Shift to go faster)</span>
+      <b>Mouse</b><span>Look around</span>
+      <b>Stairs</b><span>Walk onto them to go up or down</span>
+      <b>E</b><span>Switch the room's light on or off</span>
+      <b>M / Q</b><span>Map, and fast mode for slower computers</span>
+      <b>Phone</b><span>Left thumb walks, right thumb looks</span>
     </div>
-    <button id="go">Start</button>
-    <p class="hint">There's a present under the Christmas tree with shotgun shells in it. The first aid kit is in the bathroom.</p>
+    <button class="go" id="go">Come in</button>
+    <p class="note">Press Esc any time to pause.</p>
   </div>
 </div>
 <div class="ov" id="pause" hidden>
   <div class="card">
     <h1>Paused</h1>
-    <p>The zombies are waiting politely.</p>
-    <button id="resume">Resume</button>
-  </div>
-</div>
-<div class="ov" id="over" hidden>
-  <div class="card">
-    <h1>They got in</h1>
-    <div class="stats"><div><strong id="ow">0</strong>waves survived</div><div><strong id="ok">0</strong>zombies</div><div><strong id="ob">0</strong>best wave</div></div>
-    <button id="again">Play again</button>
+    <p>Click to carry on looking around.</p>
+    <button class="go" id="resume">Carry on</button>
   </div>
 </div>
 <script type="module" src="/src/main.js"></script>

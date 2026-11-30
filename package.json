@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "A first-person zombie survival game set in my own house",
+  "description": "A first-person 3D walk around my house, built from photos",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
